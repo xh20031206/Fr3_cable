@@ -14,10 +14,268 @@
     <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
       markrgb="0.8 0.8 0.8" width="300" height="300"/>
     <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="table_mat" rgba="0.6 0.4 0.2 1" specular="0.3" shininess="0.3"/>
+    <material name="rope_mat" rgba="0.9 0.15 0.1 1" specular="0.3" shininess="0.3"/>
   </asset>
 
   <worldbody>
     <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
     <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- 桌子 -->
+    <body name="table" pos="0.5 0 0.375">
+      <geom name="table_top" type="box" size="0.3 0.4 0.02" pos="0 0 0.375" material="table_mat" mass="10"/>
+      <geom name="table_leg1" type="cylinder" size="0.03 0.1875" pos="0.25 0.35 0.1875" material="table_mat"/>
+      <geom name="table_leg2" type="cylinder" size="0.03 0.1875" pos="-0.25 0.35 0.1875" material="table_mat"/>
+      <geom name="table_leg3" type="cylinder" size="0.03 0.1875" pos="0.25 -0.35 0.1875" material="table_mat"/>
+      <geom name="table_leg4" type="cylinder" size="0.03 0.1875" pos="-0.25 -0.35 0.1875" material="table_mat"/>
+    </body>
+
+    <!-- 绳索 -->
+    <body name="rope_base" pos="0.5 0 0.79">
+      <freejoint name="rope_free"/>
+      <geom type="sphere" size="0.01" rgba="0 1 0 0.5" contype="0" conaffinity="0"/>
+
+            <body name="seg0" pos="0.0050 0 0">
+        <joint type="ball" name="j0" damping="0.005" armature="0.0001" stiffness="1.0"/>
+        <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+               mass="0.005" material="rope_mat" condim="4"
+               friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+        <body name="seg1" pos="0.0050 0 0">
+          <joint type="ball" name="j1" damping="0.005" armature="0.0001" stiffness="1.0"/>
+          <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                 mass="0.005" material="rope_mat" condim="4"
+                 friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+          <body name="seg2" pos="0.0050 0 0">
+            <joint type="ball" name="j2" damping="0.005" armature="0.0001" stiffness="1.0"/>
+            <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                   mass="0.005" material="rope_mat" condim="4"
+                   friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+            <body name="seg3" pos="0.0050 0 0">
+              <joint type="ball" name="j3" damping="0.005" armature="0.0001" stiffness="1.0"/>
+              <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                     mass="0.005" material="rope_mat" condim="4"
+                     friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+              <body name="seg4" pos="0.0050 0 0">
+                <joint type="ball" name="j4" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                       mass="0.005" material="rope_mat" condim="4"
+                       friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                <body name="seg5" pos="0.0050 0 0">
+                  <joint type="ball" name="j5" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                  <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                         mass="0.005" material="rope_mat" condim="4"
+                         friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                  <body name="seg6" pos="0.0050 0 0">
+                    <joint type="ball" name="j6" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                    <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                           mass="0.005" material="rope_mat" condim="4"
+                           friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                    <body name="seg7" pos="0.0050 0 0">
+                      <joint type="ball" name="j7" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                      <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                             mass="0.005" material="rope_mat" condim="4"
+                             friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                      <body name="seg8" pos="0.0050 0 0">
+                        <joint type="ball" name="j8" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                        <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                               mass="0.005" material="rope_mat" condim="4"
+                               friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                        <body name="seg9" pos="0.0050 0 0">
+                          <joint type="ball" name="j9" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                          <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                 mass="0.005" material="rope_mat" condim="4"
+                                 friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                          <body name="seg10" pos="0.0050 0 0">
+                            <joint type="ball" name="j10" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                            <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                   mass="0.005" material="rope_mat" condim="4"
+                                   friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                            <body name="seg11" pos="0.0050 0 0">
+                              <joint type="ball" name="j11" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                              <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                     mass="0.005" material="rope_mat" condim="4"
+                                     friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                              <body name="seg12" pos="0.0050 0 0">
+                                <joint type="ball" name="j12" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                       mass="0.005" material="rope_mat" condim="4"
+                                       friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                <body name="seg13" pos="0.0050 0 0">
+                                  <joint type="ball" name="j13" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                  <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                         mass="0.005" material="rope_mat" condim="4"
+                                         friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                  <body name="seg14" pos="0.0050 0 0">
+                                    <joint type="ball" name="j14" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                    <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                           mass="0.005" material="rope_mat" condim="4"
+                                           friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                    <body name="seg15" pos="0.0050 0 0">
+                                      <joint type="ball" name="j15" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                      <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                             mass="0.005" material="rope_mat" condim="4"
+                                             friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                      <body name="seg16" pos="0.0050 0 0">
+                                        <joint type="ball" name="j16" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                        <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                               mass="0.005" material="rope_mat" condim="4"
+                                               friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                        <body name="seg17" pos="0.0050 0 0">
+                                          <joint type="ball" name="j17" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                          <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                 mass="0.005" material="rope_mat" condim="4"
+                                                 friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                          <body name="seg18" pos="0.0050 0 0">
+                                            <joint type="ball" name="j18" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                            <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                   mass="0.005" material="rope_mat" condim="4"
+                                                   friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                            <body name="seg19" pos="0.0050 0 0">
+                                              <joint type="ball" name="j19" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                              <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                     mass="0.005" material="rope_mat" condim="4"
+                                                     friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                              <body name="seg20" pos="0.0050 0 0">
+                                                <joint type="ball" name="j20" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                       mass="0.005" material="rope_mat" condim="4"
+                                                       friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                <body name="seg21" pos="0.0050 0 0">
+                                                  <joint type="ball" name="j21" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                  <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                         mass="0.005" material="rope_mat" condim="4"
+                                                         friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                  <body name="seg22" pos="0.0050 0 0">
+                                                    <joint type="ball" name="j22" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                    <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                           mass="0.005" material="rope_mat" condim="4"
+                                                           friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                    <body name="seg23" pos="0.0050 0 0">
+                                                      <joint type="ball" name="j23" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                      <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                             mass="0.005" material="rope_mat" condim="4"
+                                                             friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                      <body name="seg24" pos="0.0050 0 0">
+                                                        <joint type="ball" name="j24" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                        <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                               mass="0.005" material="rope_mat" condim="4"
+                                                               friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                        <body name="seg25" pos="0.0050 0 0">
+                                                          <joint type="ball" name="j25" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                          <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                 mass="0.005" material="rope_mat" condim="4"
+                                                                 friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                          <body name="seg26" pos="0.0050 0 0">
+                                                            <joint type="ball" name="j26" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                            <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                   mass="0.005" material="rope_mat" condim="4"
+                                                                   friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                            <body name="seg27" pos="0.0050 0 0">
+                                                              <joint type="ball" name="j27" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                              <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                     mass="0.005" material="rope_mat" condim="4"
+                                                                     friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                              <body name="seg28" pos="0.0050 0 0">
+                                                                <joint type="ball" name="j28" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                       mass="0.005" material="rope_mat" condim="4"
+                                                                       friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                <body name="seg29" pos="0.0050 0 0">
+                                                                  <joint type="ball" name="j29" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                  <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                         mass="0.005" material="rope_mat" condim="4"
+                                                                         friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                  <body name="seg30" pos="0.0050 0 0">
+                                                                    <joint type="ball" name="j30" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                    <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                           mass="0.005" material="rope_mat" condim="4"
+                                                                           friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                    <body name="seg31" pos="0.0050 0 0">
+                                                                      <joint type="ball" name="j31" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                      <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                             mass="0.005" material="rope_mat" condim="4"
+                                                                             friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                      <body name="seg32" pos="0.0050 0 0">
+                                                                        <joint type="ball" name="j32" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                        <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                               mass="0.005" material="rope_mat" condim="4"
+                                                                               friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                        <body name="seg33" pos="0.0050 0 0">
+                                                                          <joint type="ball" name="j33" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                          <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                 mass="0.005" material="rope_mat" condim="4"
+                                                                                 friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                          <body name="seg34" pos="0.0050 0 0">
+                                                                            <joint type="ball" name="j34" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                            <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                   mass="0.005" material="rope_mat" condim="4"
+                                                                                   friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                            <body name="seg35" pos="0.0050 0 0">
+                                                                              <joint type="ball" name="j35" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                              <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                     mass="0.005" material="rope_mat" condim="4"
+                                                                                     friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                              <body name="seg36" pos="0.0050 0 0">
+                                                                                <joint type="ball" name="j36" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                                <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                       mass="0.005" material="rope_mat" condim="4"
+                                                                                       friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                                <body name="seg37" pos="0.0050 0 0">
+                                                                                  <joint type="ball" name="j37" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                                  <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                         mass="0.005" material="rope_mat" condim="4"
+                                                                                         friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                                  <body name="seg38" pos="0.0050 0 0">
+                                                                                    <joint type="ball" name="j38" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                                    <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                           mass="0.005" material="rope_mat" condim="4"
+                                                                                           friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                                    <body name="seg39" pos="0.0050 0 0">
+                                                                                      <joint type="ball" name="j39" damping="0.005" armature="0.0001" stiffness="1.0"/>
+                                                                                      <geom type="capsule" fromto="0 0 0 0.0050 0 0" size="0.008"
+                                                                                             mass="0.005" material="rope_mat" condim="4"
+                                                                                             friction="0.6 0.01 0.01" solref="0.01 1" solimp="0.95 0.99 0.001 0.5 2"/>
+                                                                                    </body>
+                                                                                  </body>
+                                                                                </body>
+                                                                              </body>
+                                                                            </body>
+                                                                          </body>
+                                                                        </body>
+                                                                      </body>
+                                                                    </body>
+                                                                  </body>
+                                                                </body>
+                                                              </body>
+                                                            </body>
+                                                          </body>
+                                                        </body>
+                                                      </body>
+                                                    </body>
+                                                  </body>
+                                                </body>
+                                              </body>
+                                            </body>
+                                          </body>
+                                        </body>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
   </worldbody>
 </mujoco>
