@@ -1,6 +1,26 @@
-# Changelog – Franka Robotics FR3 Clamp Jaw
+# Changelog – Franka Robotics FR3 Rope Grasp
 
-All notable changes to this model will be documented in this file.
+All notable changes to this project will be documented in this file.
+
+## [2026-06-09]
+
+### Added
+
+- **IK Solver** (`ik_solver.py`): Jacobian-based Damped Least Squares IK for 7-DOF arm, with joint limit clamping and trajectory interpolation
+- **Grasp Controller** (`grasp_controller.py`): Gripper open/close control, rope grasp point calculation, grasp constraint management
+- **Task Planner** (`task_planner.py`): Full grasp workflow orchestration (approach → descend → grasp → lift → move → release)
+- **Main Demo** (`rope_grasp_demo.py`): Interactive MuJoCo viewer with space-key trigger for rope grasp task
+- **Scene**: Added cube (0.1m) and 40-segment rope to simulation scene
+- **Tests**: Unit tests for IK solver, grasp controller, task planner, and scene loading
+- `requirements.txt` for dependency management
+
+### Fixed
+
+- **Actuator ctrl sync**: Fixed `mj_resetData` zeroing `ctrl` while leaving `qpos` non-zero, causing position actuators to pull joints toward 0 during idle `mj_step` loops
+
+### Changed
+
+- Updated README to document rope-grasp functionality and new modules
 
 ## [2026-06-08]
 

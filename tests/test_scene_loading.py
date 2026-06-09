@@ -15,20 +15,19 @@ def test_scene_loads_without_error():
     assert model is not None
     assert model.nbody > 0
 
-def test_scene_has_table():
-    """测试场景中是否包含桌面"""
+def test_scene_has_cube():
+    """测试场景中是否包含正方体"""
     xml_path = os.path.join(os.path.dirname(__file__), "..", "scene.xml")
     model = mujoco.MjModel.from_xml_path(xml_path)
-    data = mujoco.MjData(model)
 
-    # 检查是否有桌面 geom
-    table_found = False
+    # 检查是否有正方体 geom
+    cube_found = False
     for i in range(model.ngeom):
         name = model.geom(i).name
-        if "table" in name.lower():
-            table_found = True
+        if "cube" in name.lower():
+            cube_found = True
             break
-    assert table_found, "场景中未找到桌面"
+    assert cube_found, "场景中未找到正方体"
 
 def test_scene_has_rope():
     """测试场景中是否包含绳索"""
